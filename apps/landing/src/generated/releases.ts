@@ -1431,6 +1431,16 @@ export const PENDING: PendingChange[] = [
       "@dzup-ui/core"
     ],
     "level": "patch",
+    "summary": "**`DzButtonGroup` no longer slows down scrolling elsewhere on the page.**",
+    "body": "**`DzButtonGroup` no longer slows down scrolling elsewhere on the page.**\n\nIt dropped its inner borders with a `> * + *` rule. A universal sibling rule is tested against every\nelement, not only button groups, and in Chromium a windowed grid with `aria-activedescendant` had all its\ncells restyled each time a row was inserted. Measured on Pro's `DzSpreadsheet`: about 8 ms of style work a\nframe while scrolling, 0.75 ms with the new selector. The group looks the same, and the new rule has the\nsame specificity.",
+    "breaking": false,
+    "deprecated": false
+  },
+  {
+    "packages": [
+      "@dzup-ui/core"
+    ],
+    "level": "patch",
     "summary": "`DzChip` no longer declares `role=\"status\"` — a chip is not a live region",
     "body": "`DzChip` no longer declares `role=\"status\"` — a chip is not a live region\n\nThe chip root carried `role=\"status\"` unconditionally. `status` is an ARIA **live\nregion**, so every chip on the page was one: adding, relabelling or removing a\nchip in a filter bar announced itself over whatever the user was reading. `status`\nis also not a `nameFromContent` role, so the chip's own label stopped being read\nas content in its place in the document. With `closable` the root additionally\ntakes `tabindex=\"0\"`, which made it a focusable live region with no widget role.\n\nThe root now carries no role, which is what `DzTag` — the sibling in this family,\nwith the same `<span>` root, the same props, the same\n`data-state`/`data-tone`/`tabindex` ladder and the same remove button — has always\ndone. `DzChip.spec.ts` now asserts that the two agree, so they cannot diverge\nagain.\n\n`role=\"button\"` was considered and rejected: activating the chip root does\nnothing. The only keys it handles are Backspace/Delete, and the remove control is\nits own real `<button>` with its own label.\n\n**What this changes for you.** `role=\"status\"` is gone from the rendered output. If\nyou select chips with `[role=\"status\"]`, that selector stops matching — use\n`[data-part=\"root\"]` or the component's own class. Nothing else moved: no prop,\nemit, slot, `data-part`, `data-state` value or message key changed, and the chip's\n`ui` surface is unchanged.\n\n**One known consequence, stated rather than discovered later.** A `<span>` with no\nrole is `generic`, and ARIA 1.2 prohibits `aria-label` on `generic`. If you pass\n`ariaLabel` to a chip, axe now reports `aria-prohibited-attr` — as `incomplete`,\nso `toHaveNoViolations()` does not see it. `DzTag` has had exactly this for exactly\nthis reason; the two components are now identical in it rather than one of them\nhiding it behind a live region. It is tracked, and the fix is to let the chip's own\ntext name it.",
     "breaking": false,
