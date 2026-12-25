@@ -7,6 +7,11 @@
 import type { VariantProps } from 'tailwind-variants'
 import { tv } from 'tailwind-variants'
 
+/*
+ * Inner borders are dropped with `:where(:not(:first-child))`, not `* + *`. The two match the
+ * same children with the same specificity, but a universal sibling rule is tested against the
+ * whole page: Chromium restyled every cell of a windowed grid each time a row was inserted.
+ */
 export const buttonGroupVariants = tv({
   base: 'inline-flex',
 
@@ -17,14 +22,14 @@ export const buttonGroupVariants = tv({
         '[&>*:not(:first-child):not(:last-child)]:rounded-none',
         '[&>*:first-child]:rounded-e-none',
         '[&>*:last-child]:rounded-s-none',
-        '[&>*+*]:border-s-0',
+        '[&>*:where(:not(:first-child))]:border-s-0',
       ].join(' '),
       vertical: [
         'flex-col',
         '[&>*:not(:first-child):not(:last-child)]:rounded-none',
         '[&>*:first-child]:rounded-b-none',
         '[&>*:last-child]:rounded-t-none',
-        '[&>*+*]:border-t-0',
+        '[&>*:where(:not(:first-child))]:border-t-0',
       ].join(' '),
     },
   },

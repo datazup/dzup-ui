@@ -31,6 +31,20 @@ describe('dzButtonGroup', () => {
     expect(wrapper.classes()).toContain('flex-col')
   })
 
+  it('joins borders without a sibling selector', () => {
+    // A `> * + *` rule matches every element on the page, not only button groups:
+    // it makes Chromium restyle whole windowed grids as their rows are inserted.
+    for (const orientation of ['horizontal', 'vertical'] as const) {
+      const wrapper = mount(DzButtonGroup, {
+        props: { orientation },
+        slots: { default: () => h(DzButton, null, { default: () => 'A' }) },
+      })
+      const side = orientation === 'horizontal' ? 's' : 't'
+      expect(wrapper.classes()).toContain(`[&>*:where(:not(:first-child))]:border-${side}-0`)
+      expect(wrapper.attributes('class')).not.toContain('*+*')
+    }
+  })
+
   it('sets aria-label', () => {
     const wrapper = mount(DzButtonGroup, {
       props: { ariaLabel: 'Formatting options' },
