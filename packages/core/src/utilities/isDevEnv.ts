@@ -27,6 +27,6 @@ declare const process: { readonly env: { readonly NODE_ENV?: string } }
 
 /** `true` unless the consumer's build has `NODE_ENV` set to `production`. */
 export function isDevEnv(): boolean {
-  // eslint-disable-next-line node/prefer-global/process -- must stay the bare global the consumer's bundler replaces
+  // Keep the bare global so the consumer's bundler can replace this expression.
   return process.env.NODE_ENV !== 'production'
 }

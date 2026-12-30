@@ -1,8 +1,8 @@
 /**
  * useClipboard — Composable to copy text to the system clipboard.
  *
- * Uses the modern `navigator.clipboard.writeText()` API with a fallback
- * to the legacy `document.execCommand('copy')` approach for older browsers.
+ * Falls back to `document.execCommand('copy')` when
+ * `navigator.clipboard.writeText()` is unavailable or fails.
  * SSR-safe: no `navigator` or `document` access at module level.
  *
  * @module @dzup-ui/core/composables/useClipboard
@@ -86,7 +86,12 @@ export function useClipboard(options?: UseClipboardOptions): UseClipboardReturn 
   async function copy(text: string): Promise<void> {
     try {
       if (isSupported.value) {
-        await navigator.clipboard.writeText(text)
+        try {
+          await navigator.clipboard.writeText(text)
+        }
+        catch {
+          legacyCopy(text)
+        }
       }
       else {
         legacyCopy(text)

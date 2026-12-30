@@ -112,7 +112,8 @@ export default defineConfig({
       enabled: true,
       provider: 'playwright',
       headless: true,
-      instances: [{ browser: 'chromium' }],
+      // Scripted story clicks lack the user gesture Chromium requires for clipboard access.
+      instances: [{ browser: 'chromium', context: { permissions: ['clipboard-read', 'clipboard-write'] } }],
     },
     coverage: {
       provider: 'v8',
