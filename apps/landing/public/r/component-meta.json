@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.2.0",
-  "sourceCommit": "56c3ee8aaa4550445c77202f52917c78a1e586a9",
+  "sourceCommit": "07386ae2ac31157e3092ecc22fd0f6448d501b77",
   "extractor": "vue-component-meta@3.3.7",
   "generatedFrom": [
     "packages/core/manifests/component-ownership.manifest.json",
@@ -13508,7 +13508,7 @@
       ],
       "source": "packages/core/src/components/data/DzDataGrid.vue",
       "typesSource": "packages/core/src/components/data/DzDataGrid.types.ts",
-      "componentCommit": "8bbf4a6c783aab73189e065fc07fde3dab91402c",
+      "componentCommit": "79c33e0a3ee42a344109cd9c399d075c7a52d55f",
       "componentType": "function",
       "tier": "C",
       "anatomy": {
@@ -19278,7 +19278,7 @@
       ],
       "source": "packages/core/src/components/forms/DzFileUpload.vue",
       "typesSource": "packages/core/src/components/forms/DzFileUpload.types.ts",
-      "componentCommit": "e601918aee17a9a94eca6608e23973a0d8790df7",
+      "componentCommit": "d5629aec6ac1795c158e8e6d192fa03b0e0e7a32",
       "componentType": "class",
       "tier": "D",
       "anatomy": {
@@ -35225,7 +35225,7 @@
       ],
       "source": "packages/core/src/components/forms/DzRadioGroup.vue",
       "typesSource": "packages/core/src/components/forms/DzRadioGroup.types.ts",
-      "componentCommit": "77270db35c93b06c8bd5a70896127f945004cc48",
+      "componentCommit": "d5629aec6ac1795c158e8e6d192fa03b0e0e7a32",
       "componentType": "class",
       "tier": "B",
       "anatomy": {
@@ -48846,7 +48846,7 @@
       ],
       "source": "packages/core/src/components/forms/DzTimePicker.vue",
       "typesSource": "packages/core/src/components/forms/DzTimePicker.types.ts",
-      "componentCommit": "949ecfc92e01a94da15578b722bf1a00d9c60869",
+      "componentCommit": "0bbf2031c71499fd5181ef340b151d9bdfdf36fd",
       "componentType": "class",
       "tier": "C",
       "anatomy": {

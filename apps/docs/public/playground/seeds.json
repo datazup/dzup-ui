@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1.0",
   "generatedFrom": "packages/core/docs/component-meta.json",
-  "sourceCommit": "56c3ee8aaa4550445c77202f52917c78a1e586a9",
+  "sourceCommit": "07386ae2ac31157e3092ecc22fd0f6448d501b77",
   "totals": {
     "publicComponents": 144,
     "withSeed": 131,

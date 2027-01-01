@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "sourceCommit": "56c3ee8aaa4550445c77202f52917c78a1e586a9",
+  "sourceCommit": "07386ae2ac31157e3092ecc22fd0f6448d501b77",
   "generatedFrom": [
     "packages/core/manifests/component-ownership.manifest.json",
     "packages/contracts/src/quality-tiers.ts",

@@ -90,10 +90,10 @@ SHA-256 of the exact bytes these pages were rendered from:
 
 | Artifact | sha256 | Present |
 | --- | --- | --- |
-| `packages/core/docs/capability-matrix.json` | `7376cb3c7b3fdd28…` | yes |
+| `packages/core/docs/capability-matrix.json` | `85dbbc39a4902c81…` | yes |
 | `packages/core/src/styles/base.css` | `51bd247384ac4598…` | yes |
 
-Capability matrix `sourceCommit` `56c3ee8a` · quality matrix `56c3ee8a`.
+Capability matrix `sourceCommit` `07386ae2` · quality matrix `07386ae2`.
 
 ::: warning Standing
 Locally qualified. Not continuous-integration evidence, not release evidence, not production

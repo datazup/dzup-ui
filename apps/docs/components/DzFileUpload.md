@@ -222,7 +222,7 @@ presence-only boolean attribute, so it is selectable in CSS and assertable in a 
 **Migration.** Breaking changes to this component are recorded in the repository's changesets
 and published in the release notes; nothing is restated here, because a hand-typed migration
 note drifts from the release it describes the first time the release changes. This component
-last changed at `e601918`.
+last changed at `d5629ae`.
 
 ## Extraction fidelity
 
@@ -240,8 +240,8 @@ extraction that produced the tables above.
 
 ::: warning How far this evidence goes
 Every state on this page is read from a generated artifact and bound to the commit that
-artifact records — `56c3ee8a` for the capability matrix,
-`56c3ee8a` for the quality matrix. It is **locally qualified**:
+artifact records — `07386ae2` for the capability matrix,
+`07386ae2` for the quality matrix. It is **locally qualified**:
 produced by a local run on one machine, against a worktree carrying uncommitted work. It is **not** continuous-integration evidence, **not** release evidence and **not**
 production evidence, and it must not be read as a conformance claim.
 :::
@@ -251,7 +251,7 @@ production evidence, and it must not be read as a conformance claim.
 - **Traits:** `drags`
 - **Security boundary:** `file` — Reads user-chosen files. Size, type and count checks here are UX only — the documentation has to say that a server must revalidate and scan.
 - **Declared anatomy:** `declared`
-- **Component last changed at:** `e601918a`
+- **Component last changed at:** `d5629aec`
 
 **Why this pattern:** The one Core component whose primary job is a data boundary: it reads files the user chooses, over both a picker and a drop target.
 
@@ -350,7 +350,7 @@ Every kind of evidence required of this component — by Tier D, by its traits (
 | `controlled-uncontrolled` | tier B | `present` | `packages/core/src/components/forms/DzFileUpload.spec.ts` |
 | `browser-play` | tier B | `pass` | `packages/core/stories/forms/DzFileUpload.stories.ts` |
 | `rtl-contract` | tier B | `present` | `packages/core/src/components/forms/DzFileUpload.anatomy.ts` · `packages/core/docs/rtl-matrix.md` |
-| `browser-matrix` | tier B | `pass` | `e2e/matrix/conditions.spec.ts` · `e2e/matrix/browser-evidence.json` · `e2e/matrix/known-failures.json` · `e2e/matrix/engine-ratchets.json` — 24/24 projects measured green at 4112b10. chromium 149.0.7827.55 (playwright chromium v1228): all 8 conditions, no expected failure in what it ran. firefox 151.0 (playwright firefox v1532): all 8 conditions, no expected failure in what it ran. webkit 26.5 (playwright webkit v2311): all 8 conditions, no expected failure in what it ran |
+| `browser-matrix` | tier B | `pass` | `e2e/matrix/conditions.spec.ts` · `e2e/matrix/browser-evidence.json` · `e2e/matrix/known-failures.json` · `e2e/matrix/engine-ratchets.json` — 24/24 projects measured green at 8d970e3. chromium 149.0.7827.55 (playwright chromium v1228): all 8 conditions, no expected failure in what it ran. firefox 151.0 (playwright firefox v1532): all 8 conditions, no expected failure in what it ran. webkit 26.5 (playwright webkit v2311): all 8 conditions, no expected failure in what it ran |
 | `a11y-narrative` | tier C | `pass` | `packages/core/stories/forms/DzFileUpload.stories.ts` |
 | `real-world-story` | tier C | `pass` | `packages/core/stories/forms/DzFileUpload.stories.ts` |
 | `at-manual` | tier B | **`unrun`** | `e2e/at-matrix/DzFileUpload.md` — 6 AT/browser pairs, none executed. |

@@ -1575,6 +1575,16 @@ export const PENDING: PendingChange[] = [
   },
   {
     "packages": [
+      "@dzup-ui/core"
+    ],
+    "level": "patch",
+    "summary": "**`DzCopyButton` and `DzCodeBlock` can now copy text even when the browser refuses the Clipboard API.**",
+    "body": "**`DzCopyButton` and `DzCodeBlock` can now copy text even when the browser refuses the Clipboard API.**\n\nBoth components use `useClipboard`, which now falls back to the legacy `document.execCommand('copy')`\nwhen the browser rejects a clipboard write. It reports success only if one of the two methods works.",
+    "breaking": false,
+    "deprecated": false
+  },
+  {
+    "packages": [
       "@dzup-ui/contracts",
       "@dzup-ui/core",
       "@dzup-ui/nuxt"
