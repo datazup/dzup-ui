@@ -157,6 +157,71 @@ describe('useClipboard', () => {
     wrapper.unmount()
   })
 
+  it.each([true, false])('restores button focus when execCommand returns %s', async (result) => {
+    Object.assign(navigator, { clipboard: {} })
+    document.execCommand = vi.fn().mockReturnValue(result)
+    const { wrapper, composable } = createWrapper()
+    const button = document.createElement('button')
+    wrapper.element.appendChild(button)
+    button.focus()
+
+    try {
+      await composable.copy('fallback text')
+      expect(document.execCommand).toHaveBeenCalledExactlyOnceWith('copy')
+      expect(composable.copied.value).toBe(result)
+      expect(document.activeElement).toBe(button)
+    }
+    finally {
+      wrapper.unmount()
+    }
+  })
+
+  it('copies inside the focused button’s dialog and removes the textarea', async () => {
+    Object.assign(navigator, { clipboard: {} })
+    const { wrapper, composable } = createWrapper()
+    const dialog = wrapper.element
+    dialog.setAttribute('role', 'dialog')
+    const button = document.createElement('button')
+    dialog.appendChild(button)
+    button.focus()
+    document.execCommand = vi.fn(() => dialog.querySelector('textarea') !== null)
+
+    try {
+      await composable.copy('fallback text')
+      expect(document.execCommand).toHaveBeenCalledExactlyOnceWith('copy')
+      expect(composable.copied.value).toBe(true)
+      expect(document.querySelector('textarea')).toBeNull()
+    }
+    finally {
+      wrapper.unmount()
+    }
+  })
+
+  it('skips execCommand when a focus trap takes focus from the textarea', async () => {
+    Object.assign(navigator, { clipboard: {} })
+    document.execCommand = vi.fn().mockReturnValue(true)
+    const { wrapper, composable } = createWrapper()
+    const button = document.createElement('button')
+    wrapper.element.appendChild(button)
+    button.focus()
+    function trapFocus(event: FocusEvent) {
+      if (event.target instanceof HTMLTextAreaElement)
+        button.focus()
+    }
+    document.addEventListener('focusin', trapFocus)
+
+    try {
+      await expect(composable.copy('fallback text')).resolves.toBeUndefined()
+      expect(composable.copied.value).toBe(false)
+      expect(document.execCommand).not.toHaveBeenCalled()
+      expect(document.querySelector('textarea')).toBeNull()
+    }
+    finally {
+      document.removeEventListener('focusin', trapFocus)
+      wrapper.unmount()
+    }
+  })
+
   it('clears timeout on unmount to avoid leaks', async () => {
     vi.useFakeTimers()
     const writeText = vi.fn().mockResolvedValue(undefined)

@@ -54,9 +54,12 @@ export function useClipboard(options?: UseClipboardOptions): UseClipboardReturn 
 
   /**
    * Legacy fallback using a temporary textarea and `document.execCommand('copy')`.
-   * Throws if the command fails.
+   * Keeps the textarea inside the active dialog and restores focus afterwards.
+   * Throws if the textarea loses focus or the command fails.
    */
   function legacyCopy(text: string): void {
+    const previous = document.activeElement
+    const container = previous?.closest('dialog, [role="dialog"], [role="alertdialog"]') ?? document.body
     const textarea = document.createElement('textarea')
     textarea.value = text
     // Position off-screen to avoid visual flash
@@ -64,17 +67,24 @@ export function useClipboard(options?: UseClipboardOptions): UseClipboardReturn 
     textarea.style.left = '-9999px'
     textarea.style.top = '-9999px'
     textarea.style.opacity = '0'
-    document.body.appendChild(textarea)
-    textarea.select()
+    container.appendChild(textarea)
 
     try {
+      textarea.focus({ preventScroll: true })
+      textarea.select()
+      if (document.activeElement !== textarea) {
+        throw new Error('Copy textarea could not retain focus')
+      }
       const ok = document.execCommand('copy')
       if (!ok) {
         throw new Error('execCommand copy returned false')
       }
     }
     finally {
-      document.body.removeChild(textarea)
+      textarea.remove()
+      if (previous instanceof HTMLElement) {
+        previous.focus({ preventScroll: true })
+      }
     }
   }
 
